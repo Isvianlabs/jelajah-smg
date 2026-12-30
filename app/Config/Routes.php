@@ -1,0 +1,31 @@
+<?php
+/** @var \CodeIgniter\Router\RouteCollection $routes */
+$routes->get('/', 'Home::index');
+$routes->get('list/(:segment)', 'Home::daftar/$1');
+$routes->get('detail/(:num)', 'Home::detail/$1');
+$routes->get('cari', 'Home::cari');
+$routes->get('peta', 'Home::peta');
+$routes->get('event/(:num)/ics', 'Home::ics/$1');
+$routes->get('bagikan/(:segment)', 'Home::bagikan/$1');
+$routes->get('tentang', 'Home::tentang');
+$routes->get('privasi', 'Home::privasi');
+$routes->get('bantuan', 'Home::bantuan');
+$routes->post('bantuan', 'Home::masukan');
+$routes->get('kredit', 'Home::kredit');
+$routes->get('offline', 'Home::offline');
+$routes->get('sitemap.xml', 'Home::sitemap');
+$routes->post('chat', 'Chat::kirim');
+$routes->post('chat/reset', 'Chat::reset');
+$routes->match(['GET','POST'], 'login', 'Auth::login');
+$routes->match(['GET','POST'], 'daftar', 'Auth::daftar');
+$routes->post('logout', 'Auth::logout');
+$routes->get('favorit', 'Akun::favorit');
+$routes->post('favorit/(:num)', 'Akun::ubahFavorit/$1');
+$routes->post('ulasan/(:num)', 'Akun::ulas/$1');
+$routes->get('rencana', 'Rencana::index');
+$routes->post('rencana/(:segment)', 'Rencana::$1');
+$routes->get('admin', 'Admin::index');
+$routes->get('admin/form', 'Admin::form');
+$routes->get('admin/form/(:num)', 'Admin::form/$1');
+$routes->get('admin/masukan', 'Admin::masukan');
+$routes->post('admin/(:segment)', 'Admin::$1');

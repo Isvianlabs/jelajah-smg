@@ -1,0 +1,3 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Halaman tidak ditemukan</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0f4c4a;color:#fdf8ec;font:16px/1.6 system-ui;text-align:center;padding:20px}h1{font:600 64px Georgia,serif;margin:0;color:#f2c14e}a{display:inline-block;background:#f2c14e;color:#14282b;padding:12px 24px;border-radius:99px;font-weight:700;text-decoration:none}</style></head>
+<body><div><h1>404</h1><p>Pintu yang ini tidak ada isinya. Halaman tidak ditemukan.</p><a href="/" onclick="history.back();return false">Kembali</a></div></body></html>

@@ -1,0 +1,14 @@
+<?= $this->extend('layout') ?><?= $this->section('isi') ?>
+<main class="wrap blok"><h1>Rencana saya</h1>
+<form method="post" class="panel row" action="<?= site_url('rencana/buat') ?>"><?= csrf_field() ?><input name="judul" placeholder="Judul rencana" aria-label="Judul rencana" required maxlength="150" style="flex:1 1 220px"><input type="date" name="tanggal" aria-label="Tanggal mulai"><input type="number" name="orang" value="1" min="1" max="50" aria-label="Jumlah orang" style="width:90px"><button class="btn">Buat rencana</button></form>
+<?php if (! $list): ?><div class="panel">Belum ada rencana. Buat di atas, atau <button class="btn sm" data-tanya="Itinerary 2 hari">minta Si Warak</button></div><?php endif ?>
+<?php foreach ($list as $r): ?><section class="panel"><h2><?= esc($r['judul']) ?></h2>
+<?php if (! empty($r['rincian'])): ?><?= view('rincian', ['d' => json_decode($r['rincian'], true)]) ?><?php if ($r['hari']): ?><h3>Tempat tambahan</h3><?php endif ?><?php else: ?><p class="redup"><?= $r['tanggal'] ? 'Mulai ' . date('d/m/Y', strtotime($r['tanggal'])) . ' · ' : '' ?><?= $r['orang'] ?> orang · perkiraan tiket dan makan <b><?= rupiah($r['biaya']) ?></b></p><?php endif ?>
+<?php foreach ($r['hari'] as $n => $daftar): ?><div class="hari"><h3>Hari <?= $n ?></h3><?php foreach ($daftar as $x): ?><div class="stop"><a href="<?= site_url('detail/' . $x['id']) ?>"><span class="mini"><?= gambar($x) ?></span><?= esc($x['nama']) ?></a>
+<form method="post" action="<?= site_url('rencana/hapusitem') ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $x['baris'] ?>"><button class="btn alt sm" aria-label="Keluarkan <?= esc($x['nama'], 'attr') ?>">✕</button></form></div><?php endforeach ?>
+<?php if (count($daftar) > 1): $pts = array_map(fn ($x) => $x['nama'] . ' Semarang', array_slice($daftar, 0, 9)); ?><p><a class="btn alt sm" target="_blank" rel="noopener" href="<?= esc('https://www.google.com/maps/dir/' . implode('/', array_map('rawurlencode', $pts)), 'attr') ?>">Buka rute hari <?= $n ?> di Maps</a></p><?php endif ?></div><?php endforeach ?>
+<?php if ($r['bagikan']): ?><label class="field">Tautan bagikan (siapa pun yang punya tautan bisa melihat)<input readonly value="<?= site_url('bagikan/' . $r['bagikan']) ?>" onclick="this.select()"></label><?php endif ?>
+<div class="row"><a class="btn alt" href="<?= site_url('list/destinasi') ?>">Tambah tempat</a><button class="btn alt" onclick="print()">Cetak</button>
+<form method="post" action="<?= site_url('rencana/bagi') ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $r['id'] ?>"><button class="btn alt"><?= $r['bagikan'] ? 'Matikan tautan' : 'Bagikan' ?></button></form>
+<form method="post" action="<?= site_url('rencana/hapus') ?>" data-konfirmasi="Hapus seluruh rencana ini?"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $r['id'] ?>"><button class="btn">Hapus</button></form></div></section><?php endforeach ?></main>
+<?= $this->endSection() ?>

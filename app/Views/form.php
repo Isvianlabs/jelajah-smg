@@ -1,0 +1,12 @@
+<?= $this->extend('layout') ?><?= $this->section('isi') ?>
+<?php $v = fn ($k) => esc(old($k, $i[$k] ?? '', false), 'attr'); ?>
+<main class="wrap blok"><p><a href="<?= site_url('admin') ?>">← Admin</a></p><h1><?= $i ? 'Ubah data' : 'Tambah data' ?></h1>
+<form method="post" enctype="multipart/form-data" class="panel" action="<?= site_url('admin/simpan') ?>"><?= csrf_field() ?><input type="hidden" name="id" value="<?= $i['id'] ?? 0 ?>">
+<div class="form2"><label class="field">Jenis<select name="jenis"><?php foreach (['destinasi', 'kuliner', 'penginapan', 'event'] as $j): ?><option <?= ($i['jenis'] ?? '') === $j ? 'selected' : '' ?>><?= $j ?></option><?php endforeach ?></select></label>
+<?php foreach (['nama' => 'Nama', 'kategori' => 'Kategori', 'area' => 'Area', 'alamat' => 'Alamat', 'waktu' => 'Jam / waktu', 'harga' => 'Harga (teks)', 'harga_min' => 'Harga mulai (angka)', 'telepon' => 'Telepon', 'website' => 'Website', 'fasilitas' => 'Fasilitas', 'lat' => 'Lintang', 'lng' => 'Bujur', 'alias' => 'Nama lain (pisahkan koma)', 'tanggal_mulai' => 'Tanggal event (YYYY-MM-DD)', 'bulan' => 'Bulan event (1-12)'] as $k => $t): ?><label class="field"><?= $t ?><input name="<?= $k ?>" value="<?= $v($k) ?>"></label><?php endforeach ?></div>
+<?php foreach (['deskripsi' => 'Deskripsi', 'fakta' => 'Tahukah kamu', 'sejarah' => 'Sekilas sejarah', 'tips' => 'Tips berkunjung'] as $k => $t): ?><label class="field"><?= $t ?><textarea name="<?= $k ?>" rows="3"><?= esc(old($k, $i[$k] ?? '', false)) ?></textarea></label><?php endforeach ?>
+<div class="form2"><label class="field">Foto sampul (maks 2 MB)<input type="file" name="foto" accept="image/jpeg,image/png,image/webp"></label><label class="field">Foto galeri<input type="file" name="galeri[]" accept="image/jpeg,image/png,image/webp" multiple></label><label class="field">Kredit foto yang diunggah<input name="kredit" maxlength="255" placeholder="Nama pemotret"></label></div>
+<button class="btn">Simpan</button></form>
+<?php if (! empty($galeri)): ?><div class="panel"><h2>Foto terpasang</h2><div class="row"><?php foreach ($galeri as $g): ?><form method="post" action="<?= site_url('admin/hapusfoto') ?>" data-konfirmasi="Hapus foto ini?"><?= csrf_field() ?><input type="hidden" name="foto_id" value="<?= $g['id'] ?>"><img src="<?= base_url('uploads/' . $g['foto']) ?>" alt="" style="width:180px;height:120px;object-fit:cover;border-radius:12px"><button class="btn sm" style="margin-top:6px">Hapus</button></form><?php endforeach ?></div></div><?php endif ?>
+</main>
+<?= $this->endSection() ?>
