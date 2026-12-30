@@ -49,6 +49,9 @@ class Home extends BaseController
         $db = db_connect();
         return view('detail', [
             'i' => $i,
+            'judul' => $i['nama'],
+            'deskripsi' => $i['deskripsi'] ?: null,
+            'pakaiPeta' => (bool) $i['lat'],
             'dekat' => Katalog::dekat($i, 4),
             'galeri' => $db->table('galeri')->where('item_id', $id)->get()->getResultArray(),
             'ulasan' => $db->table('ulasan u')->select('u.*, us.nama')->join('users us', 'us.id = u.user_id')->where('item_id', $id)->orderBy('u.dibuat', 'DESC')->get()->getResultArray(),
@@ -58,7 +61,7 @@ class Home extends BaseController
 
     public function peta()
     {
-        return view('peta', ['items' => array_values(array_filter(Katalog::semua(), fn ($i) => $i['lat'] && $i['jenis'] !== 'event'))]);
+        return view('peta', ['judul' => 'Peta wisata', 'pakaiPeta' => true, 'items' => array_values(array_filter(Katalog::semua(), fn ($i) => $i['lat'] && $i['jenis'] !== 'event'))]);
     }
 
     public function ics(int $id)

@@ -19,7 +19,7 @@ $ikon = fn ($n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . [
 <meta name="theme-color" content="#0f4c4a">
 <link rel="manifest" href="<?= base_url('manifest.webmanifest') ?>"><link rel="icon" href="<?= base_url('assets/icons/icon-192.png') ?>"><link rel="apple-touch-icon" href="<?= base_url('assets/icons/icon-192.png') ?>">
 <link rel="preload" href="<?= base_url('assets/fonts/jakarta.woff2') ?>" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=4">
+<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=5">
 <?php if (! empty($pakaiPeta)): ?><link rel="stylesheet" href="<?= base_url('assets/vendor/leaflet/leaflet.css') ?>"><?php endif ?>
 <script>try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
 </head>
@@ -49,5 +49,5 @@ $ikon = fn ($n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . [
   <form id="fchat"><input name="pesan" aria-label="Pertanyaan" placeholder="Tanya apa saja soal Semarang" required maxlength="300" autocomplete="off"><button class="btn">Kirim</button></form>
 </section>
 <?php if (! empty($pakaiPeta)): ?><script src="<?= base_url('assets/vendor/leaflet/leaflet.js') ?>"></script><?php endif ?>
-<script src="<?= base_url('assets/app.js') ?>?v=4" defer></script>
+<script src="<?= base_url('assets/app.js') ?>?v=5" defer></script>
 </body></html>

@@ -101,7 +101,7 @@
     const data = JSON.parse(peta.dataset.titik);
     const map = L.map(peta, { scrollWheelZoom: false }).setView([-6.99, 110.42], 12);
     L.Icon.Default.imagePath = cfg.base + 'assets/vendor/leaflet/images/';
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(map);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, referrerPolicy: 'strict-origin-when-cross-origin', attribution: '&copy; OpenStreetMap' }).addTo(map);
     const warna = { destinasi: '#0f4c4a', kuliner: '#b14a2f', penginapan: '#1d3557' };
     const lapisan = L.layerGroup().addTo(map);
     const gambar = jenis => {
