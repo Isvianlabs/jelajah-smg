@@ -131,3 +131,10 @@
     });
   }
 })();
+
+// Tutup menu akun saat klik di luar atau tekan Esc
+const akun = document.getElementById('akun');
+if (akun) {
+  document.addEventListener('click', e => { if (!akun.contains(e.target)) akun.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') akun.open = false; });
+}

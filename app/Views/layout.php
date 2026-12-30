@@ -19,7 +19,7 @@ $ikon = fn ($n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . [
 <meta name="theme-color" content="#0f4c4a">
 <link rel="manifest" href="<?= base_url('manifest.webmanifest') ?>"><link rel="icon" href="<?= base_url('assets/icons/icon-192.png') ?>"><link rel="apple-touch-icon" href="<?= base_url('assets/icons/icon-192.png') ?>">
 <link rel="preload" href="<?= base_url('assets/fonts/jakarta.woff2') ?>" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=5">
+<link rel="stylesheet" href="<?= base_url('assets/app.css') ?>?v=6">
 <?php if (! empty($pakaiPeta)): ?><link rel="stylesheet" href="<?= base_url('assets/vendor/leaflet/leaflet.css') ?>"><?php endif ?>
 <script>try{if(localStorage.tema)document.documentElement.dataset.tema=localStorage.tema}catch(e){}</script>
 </head>
@@ -29,8 +29,17 @@ $ikon = fn ($n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . [
   <nav class="menu" aria-label="Utama"><?php foreach ($menu as $u => $t): ?><a class="<?= $uri === $u ? 'on' : '' ?>" href="<?= site_url($u) ?>"><?= $t ?></a><?php endforeach ?></nav>
   <a class="ikon" href="<?= site_url('cari') ?>" aria-label="Cari"><?= $ikon('cari') ?></a>
   <button class="ikon" id="tema" aria-label="Ganti tema terang atau gelap"><?= $ikon('tema') ?></button>
-  <a class="ikon" href="<?= site_url(session('uid') ? (session('role') === 'admin' ? 'admin' : 'rencana') : 'login') ?>" aria-label="<?= session('uid') ? 'Akun saya' : 'Masuk' ?>"><?= $ikon('akun') ?></a>
-  <?php if (session('uid')): ?><form method="post" action="<?= site_url('logout') ?>" style="margin:0"><?= csrf_field() ?><button class="btn alt sm">Keluar</button></form><?php endif ?>
+  <?php if (session('uid')): ?>
+  <details class="akun" id="akun">
+    <summary class="ikon" aria-label="Akun saya"><?= $ikon('akun') ?></summary>
+    <div>
+      <?php if (session('role') === 'admin'): ?><a href="<?= site_url('admin') ?>">Dasbor admin</a><?php endif ?>
+      <a href="<?= site_url('favorit') ?>">Favorit saya</a>
+      <a href="<?= site_url('rencana') ?>">Rencana saya</a>
+      <form method="post" action="<?= site_url('logout') ?>"><?= csrf_field() ?><button>Keluar</button></form>
+    </div>
+  </details>
+  <?php else: ?><a class="ikon" href="<?= site_url('login') ?>" aria-label="Masuk"><?= $ikon('akun') ?></a><?php endif ?>
 </div></header>
 <?php if (session('pesan')): ?><div class="toast <?= session('gagal') ? 'gagal' : '' ?>" role="alert"><?= esc(session('pesan')) ?></div><?php endif ?>
 <?= $this->renderSection('isi') ?>
@@ -49,5 +58,5 @@ $ikon = fn ($n) => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true">' . [
   <form id="fchat"><input name="pesan" aria-label="Pertanyaan" placeholder="Tanya apa saja soal Semarang" required maxlength="300" autocomplete="off"><button class="btn">Kirim</button></form>
 </section>
 <?php if (! empty($pakaiPeta)): ?><script src="<?= base_url('assets/vendor/leaflet/leaflet.js') ?>"></script><?php endif ?>
-<script src="<?= base_url('assets/app.js') ?>?v=5" defer></script>
+<script src="<?= base_url('assets/app.js') ?>?v=6" defer></script>
 </body></html>

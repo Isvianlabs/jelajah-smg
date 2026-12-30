@@ -93,3 +93,8 @@ footer{background:#0a2e2d;color:#e8efe9;margin-top:56px;padding:44px 0 30px}foot
 @media(max-width:480px){.top .wrap{gap:7px;padding-inline:12px}.logo{font-size:1rem;gap:7px;min-width:0}.logo img{width:30px;height:30px}.top .ikon{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 @media print{.top,footer,.bawahnav,.fab,.chat,.btn,form{display:none!important}body{background:#fff;color:#000}}
+
+.akun{position:relative}.akun summary{list-style:none;cursor:pointer}.akun summary::-webkit-details-marker{display:none}
+.akun>div{position:absolute;right:0;top:calc(100% + 8px);z-index:700;min-width:190px;display:flex;flex-direction:column;padding:6px;background:var(--kertas);border:1px solid var(--garis);border-radius:14px;box-shadow:var(--bayang)}
+.akun>div a,.akun>div button{display:block;width:100%;padding:10px 12px;border:0;border-radius:9px;background:none;color:var(--tinta);font:600 .92rem Jakarta,sans-serif;text-align:left;cursor:pointer}
+.akun>div a:hover,.akun>div button:hover{background:var(--lembut)}.akun form{margin:0}
